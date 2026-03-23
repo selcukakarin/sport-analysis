@@ -42,6 +42,7 @@ media/
 Thumbs.db
 Desktop.ini
 ehthumbs.db
+nul
 
 # Coverage
 htmlcov/

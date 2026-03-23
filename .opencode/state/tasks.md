@@ -21,23 +21,16 @@ Devam eden görev yok.
 
 ---
 
-## Bekleyen Görevler
+## Bekleyen Gorevler
 
-### TASK-007: Celery yapılandırması [TODO]
+### TASK-007: Celery yapilandirmasi [TODO]
 - **Boyut**: M
-- **Öncelik**: P2
+- **Oncelik**: P2
 - **Atanan**: Backend Dev
-- **Bağımlılık**: TASK-006
-- **Notlar**: Redis, Celery worker/beat, haftalık CSV senkronizasyon task'ı
+- **Bagimlilik**: TASK-006
+- **Notlar**: Redis, Celery worker/beat, haftalik CSV senkronizasyon task'i
 
-### TASK-008: Frontend proje altyapısı kurulumu [TODO]
-- **Boyut**: M
-- **Öncelik**: P1
-- **Atanan**: Frontend Dev
-- **Bağımlılık**: TASK-006
-- **Notlar**: Vite + React + TS + Tailwind + ESLint + Prettier
-
-### TASK-009: Team name resolution iyileştirmesi [TODO]
+### TASK-009: Team name resolution iyilestirmesi [TODO]
 - **Boyut**: M
 - **Öncelik**: P2
 - **Atanan**: Backend Dev
@@ -80,6 +73,10 @@ Bloklanmış görev yok.
 - **Tamamlanma**: 2026-03-23
 - **Notlar**: DRF 3.17 + drf-spectacular + django-filter 24.3 + django-cors-headers kuruldu. Core utility'ler (pagination, exceptions, renderers), 6 ViewSet (Country, League, Season, Team, Bookmaker, Match), Selector pattern, List/Detail serializer ayrımı, Swagger/ReDoc docs. Tüm endpoint'ler test edildi.
 
+### TASK-008: Frontend proje altyapisi kurulumu [DONE]
+- **Tamamlanma**: 2026-03-23
+- **Notlar**: Vite 8 + React 19 + TypeScript 5.9 + Tailwind CSS 4.2. ESLint + Prettier yapilandirildi. Axios client (6 endpoint), TanStack Query v5, Zustand, React Router 7. 7 UI component (Button, Input, Select, Badge, Card, Skeleton, StatCard), 6 common component (DataTable, EmptyState, ErrorBoundary, LoadingSpinner, Pagination, PageHeader), 3 layout component (AppLayout, Header, Sidebar). 4 feature modulu: dashboard (StatsGrid, RecentMatchesTable), leagues (LeagueCard), matches (MatchFilters, MatchDetailStats, MatchDetailOdds), teams. 5 sayfa: Dashboard, Leagues, MatchList, MatchDetail, Teams. TypeScript strict mode, build basarili, code splitting aktif.
+
 ---
 
 ## İptal Edilen Görevler
@@ -94,5 +91,5 @@ Bloklanmış görev yok.
 
 - **Son kullanılan TASK ID**: 9
 - **Toplam oluşturulan**: 9
-- **Tamamlanan**: 6
+- **Tamamlanan**: 7
 - **İptal edilen**: 0

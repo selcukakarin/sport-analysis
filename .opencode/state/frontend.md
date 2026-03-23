@@ -1,278 +1,194 @@
 # Frontend State
 
-> Bu dosya projenin frontend tarafının güncel durumunu yansıtır.
-> Her frontend değişikliğinde (yeni component, page, hook, store vb.) bu dosya güncellenmelidir.
-> Son güncelleme: ---
+> Bu dosya projenin frontend tarafinin guncel durumunu yansitir.
+> Her frontend degisikliginde (yeni component, page, hook, store vb.) bu dosya guncellenmelidir.
+> Son guncelleme: 2026-03-23
 
 ## Sayfalar (Routes)
 
-<!--
-Her yeni sayfa/route eklendiğinde güncelle.
-Agent'ın "hangi sayfalar var, hangi component'i render ediyor" sorusunu cevaplaması için.
--->
-
-```
-Henüz sayfa oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
-| Path | Sayfa Component | Auth | Açıklama |
+| Path | Sayfa Component | Auth | Aciklama |
 |------|-----------------|------|----------|
-| `/login` | `LoginPage` | Hayır | Giriş sayfası |
-| `/` | → redirect `/dashboard` | Evet | Ana sayfa yönlendirme |
-| `/dashboard` | `DashboardPage` | Evet | Özet panel |
-| `/matches` | `MatchListPage` | Evet | Maç listesi |
-| `/matches/:id` | `MatchDetailPage` | Evet | Maç detayı |
-| `/teams` | `TeamListPage` | Evet | Takım listesi |
-| `/teams/:id` | `TeamDetailPage` | Evet | Takım detayı |
--->
+| `/` | `DashboardPage` | Hayir | Ozet panel (istatistikler + son maclar) |
+| `/leagues` | `LeaguesPage` | Hayir | Lig listesi (ulke filtreli) |
+| `/matches` | `MatchListPage` | Hayir | Mac listesi (filtreli, sayfalamali) |
+| `/matches/:id` | `MatchDetailPage` | Hayir | Mac detayi (skor, istatistik, oranlar) |
+| `/teams` | `TeamsPage` | Hayir | Takim listesi (arama, ulke filtreli) |
+| `*` | → redirect `/` | - | 404 yonlendirme |
 
 ---
 
-## Features (Modüller)
-
-<!--
-Her feature klasörü oluşturulduğunda güncelle.
-Feature'ın içerdiği component'ler, hook'lar ve ne iş yaptığı.
--->
-
-```
-Henüz feature oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
-### auth (`src/features/auth/`)
-- **Amaç**: Kimlik doğrulama (login, register, logout, token refresh)
-- **Components**: LoginForm, RegisterForm, AuthGuard
-- **Hooks**: useLogin, useRegister, useLogout
-- **Sayfalar**: LoginPage, RegisterPage
+## Features (Moduller)
 
 ### dashboard (`src/features/dashboard/`)
-- **Amaç**: Ana panel, özet istatistikler, son aktiviteler
-- **Components**: StatCard, RecentMatches, UpcomingMatches, SeasonChart
-- **Hooks**: useDashboardStats
+- **Amac**: Ana panel, ozet istatistikler, son maclar
+- **Components**: StatsGrid, RecentMatchesTable
+- **Hooks**: useDashboardStats, useRecentMatches
 - **Sayfalar**: DashboardPage
 
+### leagues (`src/features/leagues/`)
+- **Amac**: Lig listeleme ve filtreleme
+- **Components**: LeagueCard
+- **Hooks**: useLeagues, useLeague, useCountries
+- **Sayfalar**: LeaguesPage
+
 ### matches (`src/features/matches/`)
-- **Amaç**: Maç yönetimi (listeleme, detay, oluşturma, filtreleme)
-- **Components**: MatchList, MatchCard, MatchForm, MatchFilters, MatchDetail, ScoreBoard
-- **Hooks**: useMatches, useMatch, useCreateMatch, useCompleteMatch
+- **Amac**: Mac listeleme, filtreleme ve detay goruntuleme
+- **Components**: MatchFilters, MatchDetailStats, MatchDetailOdds
+- **Hooks**: useMatches, useMatch
 - **Sayfalar**: MatchListPage, MatchDetailPage
--->
+
+### teams (`src/features/teams/`)
+- **Amac**: Takim listeleme ve arama
+- **Components**: (inline card in TeamsPage)
+- **Hooks**: useTeams, useTeam
+- **Sayfalar**: TeamsPage
 
 ---
 
-## Paylaşılan UI Component'leri
-
-<!--
-src/components/ altındaki paylaşılan bileşenler.
-Yenisi eklendikçe güncelle. Agent'ın "bu UI elemanı zaten var mı" sorusuna cevap vermesi için.
--->
-
-```
-Henüz component oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
+## Paylasilan UI Component'leri
 
 ### ui/ (Atomik)
-| Component | Props | Açıklama |
+| Component | Props | Aciklama |
 |-----------|-------|----------|
-| `Button` | variant, size, isLoading, leftIcon, rightIcon | Temel buton (cva ile variant'lı) |
-| `Input` | error, leftAddon, rightAddon | Form input alanı |
-| `Select` | options, error, placeholder | Dropdown seçici |
-| `Badge` | variant, size | Durum etiketi |
-| `Card` | padding, shadow | Kart konteyneri |
+| `Button` | variant(6), size(6), isLoading, leftIcon, rightIcon | cva ile variant'li buton |
+| `Input` | error, leftAddon, rightAddon, label | Form input alani |
+| `Select` | options, error, label, placeholder | Dropdown secici |
+| `Badge` | variant(6), size(3) | Durum etiketi |
+| `Card` | hover, padding(none/sm/md/lg) | Kart konteyneri |
+| `CardHeader/Title/Description/Content` | - | Card alt bileşenleri |
 | `Skeleton` | width, height, rounded | Loading placeholder |
-| `Avatar` | src, fallback, size | Kullanıcı/takım avatarı |
+| `StatCard` | title, value, icon, description, trend | Dashboard istatistik karti |
 
-### common/ (Bileşik)
-| Component | Props | Açıklama |
+### common/ (Bilesik)
+| Component | Props | Aciklama |
 |-----------|-------|----------|
-| `DataTable` | columns, data, sortable, pagination | Veri tablosu |
-| `Modal` | isOpen, onClose, title, size | Modal dialog |
-| `ConfirmDialog` | isOpen, onConfirm, onCancel, message | Onay dialogu |
-| `EmptyState` | title, description, action | Boş durum gösterimi |
+| `DataTable` | columns, data, keyExtractor, sortKey, onSort, onRowClick | Generic veri tablosu |
+| `EmptyState` | icon, title, description, action | Bos durum gosterimi |
 | `ErrorBoundary` | fallback | React error boundary |
-| `LoadingSpinner` | size | Yükleme göstergesi |
+| `LoadingSpinner` | size(sm/md/lg), text | Yukleme gostergesi |
 | `Pagination` | currentPage, totalPages, onPageChange | Sayfalama |
+| `PageHeader` | title, description, actions | Sayfa baslik alani |
 
 ### layout/
-| Component | Açıklama |
+| Component | Aciklama |
 |-----------|----------|
-| `AppLayout` | Ana layout (sidebar + header + content) |
-| `Header` | Üst menü (kullanıcı bilgisi, bildirimler) |
-| `Sidebar` | Yan menü (navigasyon) |
-| `Footer` | Alt bilgi |
--->
+| `AppLayout` | Ana layout (sidebar + header + Outlet) |
+| `Header` | Ust menu (hamburger, sayfa basligi, arama placeholder) |
+| `Sidebar` | Yan menu (collapse edilebilir, mobil responsive) |
 
 ---
 
-## Zustand Store'ları
-
-<!--
-Her store eklendiğinde/değiştirildiğinde güncelle.
-State shape'i ve action'ları listele.
--->
-
-```
-Henüz store oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
-### authStore (`src/stores/authStore.ts`)
-- **State**: user, accessToken, refreshToken, isAuthenticated
-- **Actions**: setAuth, logout, refreshAccessToken, updateUser
-- **Persist**: accessToken, refreshToken (localStorage)
+## Zustand Store'lari
 
 ### uiStore (`src/stores/uiStore.ts`)
-- **State**: sidebarOpen, theme, locale
-- **Actions**: toggleSidebar, setTheme, setLocale
-- **Persist**: theme, locale (localStorage)
--->
+- **State**: sidebarOpen, sidebarCollapsed, theme
+- **Actions**: toggleSidebar, setSidebarOpen, toggleSidebarCollapsed, setTheme
+- **Persist**: sidebarCollapsed, theme (localStorage)
 
 ---
 
-## API Endpoint Fonksiyonları
+## API Endpoint Fonksiyonlari
 
-<!--
-src/api/endpoints/ altındaki dosyalar ve içerdikleri fonksiyonlar.
-Agent'ın "bu API çağrısı zaten tanımlı mı" sorusuna cevap vermesi için.
--->
+### countries.ts (`src/api/endpoints/countries.ts`)
+- `countryApi.getAll()` → GET `/countries/`
+- `countryApi.getById(id)` → GET `/countries/{id}/`
 
-```
-Henüz API endpoint fonksiyonu oluşturulmadı.
-```
+### leagues.ts (`src/api/endpoints/leagues.ts`)
+- `leagueApi.getAll(filters?)` → GET `/leagues/`
+- `leagueApi.getById(id)` → GET `/leagues/{id}/`
 
-<!--
-ÖRNEK FORMAT:
+### seasons.ts (`src/api/endpoints/seasons.ts`)
+- `seasonApi.getAll()` → GET `/seasons/`
+- `seasonApi.getById(id)` → GET `/seasons/{id}/`
 
-### auth.ts (`src/api/endpoints/auth.ts`)
-- `login(email, password)` → POST `/auth/login/`
-- `register(data)` → POST `/auth/register/`
-- `refreshToken(refreshToken)` → POST `/auth/token/refresh/`
-- `logout()` → POST `/auth/logout/`
+### teams.ts (`src/api/endpoints/teams.ts`)
+- `teamApi.getAll(filters?)` → GET `/teams/`
+- `teamApi.getById(id)` → GET `/teams/{id}/`
+
+### bookmakers.ts (`src/api/endpoints/bookmakers.ts`)
+- `bookmakerApi.getAll(isActive?)` → GET `/bookmakers/`
+- `bookmakerApi.getById(id)` → GET `/bookmakers/{id}/`
 
 ### matches.ts (`src/api/endpoints/matches.ts`)
-- `getMatches(filters)` → GET `/matches/`
-- `getMatch(id)` → GET `/matches/{id}/`
-- `createMatch(data)` → POST `/matches/`
-- `updateMatch(id, data)` → PUT `/matches/{id}/`
-- `deleteMatch(id)` → DELETE `/matches/{id}/`
-- `completeMatch(id, data)` → POST `/matches/{id}/complete/`
--->
+- `matchApi.getAll(filters?)` → GET `/matches/`
+- `matchApi.getById(id)` → GET `/matches/{id}/`
 
 ---
 
-## TanStack Query Hook'ları
+## TanStack Query Hook'lari
 
-<!--
-Mevcut query key factory'leri ve hook'lar.
-Cache invalidation stratejisini anlamak için.
--->
+### dashboardKeys (`src/features/dashboard/hooks/useDashboardData.ts`)
+- `all` → ["dashboard"]
+- `stats()` → ["dashboard", "stats"]
+- `recentMatches()` → ["dashboard", "recent-matches"]
+**Hooks:** useDashboardStats (6 paralel sorgu), useRecentMatches (staleTime: 60s)
 
-```
-Henüz hook oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
+### leagueKeys (`src/features/leagues/hooks/useLeagues.ts`)
+- `all` → ["leagues"], `list(filters)` → ["leagues", "list", filters], `detail(id)` → ["leagues", "detail", id]
+**Hooks:** useLeagues, useLeague, useCountries
 
 ### matchKeys (`src/features/matches/hooks/useMatches.ts`)
-- `all` → ["matches"]
-- `lists()` → ["matches", "list"]
-- `list(filters)` → ["matches", "list", filters]
-- `details()` → ["matches", "detail"]
-- `detail(id)` → ["matches", "detail", id]
+- `all` → ["matches"], `list(filters)` → ["matches", "list", filters], `detail(id)` → ["matches", "detail", id]
+**Hooks:** useMatches (staleTime: 30s, placeholderData), useMatch
 
-**Hooks:**
-- `useMatches(filters)` → Liste sorgusu (staleTime: 30s)
-- `useMatch(id)` → Detay sorgusu
-- `useCreateMatch()` → Mutation → invalidates: lists()
-- `useCompleteMatch()` → Mutation → invalidates: detail(id), lists() [optimistic update]
--->
+### teamKeys (`src/features/teams/hooks/useTeams.ts`)
+- `all` → ["teams"], `list(filters)` → ["teams", "list", filters], `detail(id)` → ["teams", "detail", id]
+**Hooks:** useTeams (staleTime: 30s, placeholderData), useTeam
 
 ---
 
 ## Global Custom Hook'lar
 
-```
-Henüz global hook oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
-### src/hooks/
-| Hook | Açıklama |
+| Hook | Aciklama |
 |------|----------|
-| `useDebounce(value, delay)` | Değeri geciktirir (arama inputları için) |
-| `useMediaQuery(query)` | CSS media query kontrolü |
-| `useLocalStorage(key, initial)` | localStorage ile senkron state |
-| `useClickOutside(ref, handler)` | Dışarı tıklama algılama |
-| `useDocumentTitle(title)` | Sayfa başlığını güncelleme |
--->
+| `useDebounce(value, delay)` | Degeri geciktirir (arama inputlari icin) |
+| `useMediaQuery(query)` | CSS media query kontrolu |
+| `useDocumentTitle(title)` | Sayfa basligini guncelleme |
 
 ---
 
 ## TypeScript Tipleri (Global)
 
-```
-Henüz global tip tanımı oluşturulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
 ### src/types/common.ts
 - `ApiResponse<T>` → { status, data, meta? }
 - `ApiErrorResponse` → { status, message, errors?, code }
-- `PaginationMeta` → { page, pageSize, totalCount, totalPages }
+- `PaginationMeta` → { page, page_size, total_count, total_pages }
 - `PaginatedResponse<T>` → ApiResponse<T[]>
 - `EntityId` → number
+- `SelectOption` → { value, label }
+
+### src/types/models.ts
+- Country, LeagueSummary, LeagueDetail, Season, TeamSummary, TeamDetail
+- Bookmaker, MatchSummary, MatchStatistics, MatchOdds, MarketAggregate, MatchDetail
+- MatchFilters, TeamFilters, LeagueFilters
 
 ### src/types/env.d.ts
-- `VITE_API_BASE_URL` → Backend API base URL
-- `VITE_APP_NAME` → Uygulama adı
--->
+- `VITE_API_BASE_URL`, `VITE_APP_NAME`
 
 ---
 
-## Bağımlılıklar (Önemli Notlar)
+## Bagimliliklar (Onemli Notlar)
 
-<!--
-package.json'a eklenen önemli kütüphaneler ve neden eklendiği.
-Her yeni kütüphanede güncelle.
--->
-
-```
-Henüz bağımlılık kurulmadı.
-```
-
-<!--
-ÖRNEK FORMAT:
-
-| Paket | Versiyon | Amaç |
+| Paket | Versiyon | Amac |
 |-------|----------|------|
-| react | 19.x | UI kütüphanesi |
-| typescript | 5.x | Tip güvenliği |
-| @tanstack/react-query | 5.x | Server state yönetimi |
-| zustand | 5.x | Client state yönetimi |
-| axios | 1.x | HTTP client |
-| react-router-dom | 7.x | Routing |
-| react-hook-form | 7.x | Form yönetimi |
-| zod | 3.x | Schema validation |
-| tailwindcss | 4.x | CSS framework |
-| class-variance-authority | 0.x | Component variant'ları |
-| clsx | 2.x | Conditional classes |
-| tailwind-merge | 2.x | Tailwind class merge |
-| recharts | 2.x | Grafik ve chart |
-| lucide-react | 0.x | İkon seti |
--->
+| react | 19.2.4 | UI kutuphanesi |
+| react-dom | 19.2.4 | React DOM renderer |
+| typescript | ~5.9.3 | Tip guvenligi |
+| vite | 8.0.1 | Build tool |
+| tailwindcss | 4.2.2 | CSS framework (v4 - CSS-first) |
+| @tailwindcss/vite | 4.2.2 | Vite icin Tailwind plugin |
+| @tanstack/react-query | 5.95.0 | Server state yonetimi |
+| zustand | 5.0.12 | Client state yonetimi |
+| axios | 1.13.6 | HTTP client |
+| react-router-dom | 7.13.1 | Routing |
+| react-hook-form | 7.72.0 | Form yonetimi |
+| @hookform/resolvers | 5.2.2 | Zod resolver |
+| zod | 4.3.6 | Schema validation |
+| class-variance-authority | 0.7.1 | Component variant'lari |
+| clsx | 2.1.1 | Conditional classes |
+| tailwind-merge | 3.5.0 | Tailwind class merge |
+| recharts | 3.8.0 | Grafik ve chart |
+| lucide-react | 0.577.0 | Ikon seti |
+| prettier | 3.8.1 | Kod formatlama |
+| eslint | 9.39.4 | Kod linting |
+| @tanstack/eslint-plugin-query | 5.95.0 | TanStack Query linting |

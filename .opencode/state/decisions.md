@@ -28,7 +28,32 @@ Her yeni karar aşağıdaki formatta en üste (### Kararlar başlığının heme
 
 ## Kararlar
 
-### ADR-005: REST API Tasarımı ve DRF Yapılandırması
+### ADR-006: Frontend Mimari ve Teknoloji Kararlari
+- **Tarih**: 2026-03-23
+- **Durum**: Kabul Edildi
+- **Karar veren**: Architect
+- **Baglam**: Backend API (DRF) tamamlandi, simdi 235K+ mac verisini goruntuleyen premium, mobil uyumlu bir frontend gerekiyor. Kullanici "cok premium, mobil uyumlu ve kullanisli bir arayuz" talep etti.
+- **Karar**:
+  - **Build tool**: Vite 8 (HMR, hizli build, native ESM)
+  - **UI**: React 19 + TypeScript 5.9 strict mode
+  - **CSS**: Tailwind CSS 4 (CSS-first yapilandirma, @theme ile ozel renk paleti)
+  - **State**: Server state -> TanStack Query v5 (query key factory pattern), Client state -> Zustand (persist middleware)
+  - **Routing**: React Router 7 + React.lazy code splitting
+  - **HTTP**: Axios ile interceptor (hata yonetimi), API response envelope unwrap
+  - **Mimari**: Feature-based klasor yapisi (dashboard/, leagues/, matches/, teams/), barrel exports, composition over inheritance
+  - **Component sistemi**: cva (class-variance-authority) ile variant pattern, forwardRef, cn() utility (clsx + tailwind-merge)
+  - **Auth**: Su an yok (public read-only API), ileride JWT eklenecek
+  - **Tema**: Premium acik tema (brand-600 mavi, surface palette slate tonlari, ozel shadow/radius/animasyon)
+- **Alternatifler**:
+  1. Next.js → SSR gereksiz, Vite daha hafif
+  2. Material UI / Ant Design → Ozel premium gorunum icin Tailwind daha esnek
+  3. Redux Toolkit → Zustand daha az boilerplate, server state TanStack Query'de
+  4. SWR → TanStack Query daha zengin (mutation, optimistic update, devtools)
+  5. CSS Modules → Tailwind ile utility-first daha hizli gelistirme
+- **Sonuclar**: Hizli build (335ms), iyi code splitting (6 lazy chunk), 0 TypeScript hatasi. Tailwind v4 CSS-first yapilandirma yeni ve dokumantasyonu sinirli ama calisiyor. Premium gorunum icin ozel @theme tanimlandi.
+- **Ilgili dosyalar**: `frontend/` tum dizin, `vite.config.ts`, `tsconfig.app.json`, `src/index.css`
+
+### ADR-005: REST API Tasarimi ve DRF Yapilandirmasi
 - **Tarih**: 2026-03-23
 - **Durum**: Kabul Edildi
 - **Karar veren**: Architect
