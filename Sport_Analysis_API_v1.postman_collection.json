@@ -1,0 +1,514 @@
+{
+  "info": {
+    "name": "Sport Analysis API v1",
+    "description": "Futbol maç verileri, istatistikler ve bahis oranları API'si.\n\n## Response Formatı\n\n**Başarılı:**\n```json\n{\n  \"status\": \"success\",\n  \"data\": [...],\n  \"meta\": { \"page\": 1, \"page_size\": 50, \"total_count\": 100, \"total_pages\": 2 }\n}\n```\n\n**Hata:**\n```json\n{\n  \"status\": \"error\",\n  \"message\": \"Kayıt bulunamadı.\",\n  \"code\": \"NOT_FOUND\"\n}\n```\n\n## Pagination\nPaginated endpoint'lerde `page` ve `page_size` query parametreleri kullanılır.\n- Varsayılan: 50 kayıt/sayfa\n- Maksimum: 200 kayıt/sayfa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Countries",
+      "description": "Ülke bilgileri endpoint'leri. Ligler ve takımlar ülkelere bağlıdır.",
+      "item": [
+        {
+          "name": "Tüm ülkeleri listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/countries/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "countries", ""]
+            },
+            "description": "Sistemdeki tüm ülkeleri döner. Pagination yoktur (az kayıt).\n\n**Kayıt sayısı:** 11 ülke"
+          }
+        },
+        {
+          "name": "Ülke detayı",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/countries/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "countries", "1", ""]
+            },
+            "description": "Tek bir ülkenin detayını döner.\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Ülke ID'si"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leagues",
+      "description": "Lig bilgileri endpoint'leri. Her lig bir ülkeye ve seviyeye (tier) sahiptir.\n\n**Toplam:** 22 lig (5 İngiltere, 4 İskoçya, 2 Almanya, 2 İtalya, 2 İspanya, 2 Fransa, 1 Hollanda, 1 Belçika, 1 Portekiz, 1 Türkiye, 1 Yunanistan)",
+      "item": [
+        {
+          "name": "Tüm ligleri listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leagues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "leagues", ""]
+            },
+            "description": "Tüm ligleri ülke bilgisiyle birlikte döner. Pagination yoktur (az kayıt)."
+          }
+        },
+        {
+          "name": "Ligleri ülkeye göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leagues/?country_id=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "leagues", ""],
+              "query": [
+                {
+                  "key": "country_id",
+                  "value": "1",
+                  "description": "(integer, opsiyonel) Ülke ID'sine göre filtrele. Örnek: 1=England, 3=Germany, 10=Turkey"
+                }
+              ]
+            },
+            "description": "Belirli bir ülkenin liglerini döner.\n\n**Query parametreleri:**\n- `country_id` (integer, opsiyonel): Ülke ID'si"
+          }
+        },
+        {
+          "name": "Aktif ligleri listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leagues/?is_active=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "leagues", ""],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "description": "(boolean, opsiyonel) Aktiflik durumu. true=aktif ligler, false=pasif ligler"
+                }
+              ]
+            },
+            "description": "Sadece aktif ligleri döner.\n\n**Query parametreleri:**\n- `is_active` (boolean, opsiyonel): true veya false"
+          }
+        },
+        {
+          "name": "Lig detayı",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leagues/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "leagues", "1", ""]
+            },
+            "description": "Tek bir ligin detayını nested ülke bilgisiyle döner. Liste endpoint'inden daha fazla bilgi içerir (created_at, updated_at, tam country objesi).\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Lig ID'si\n\n**Örnek ID'ler:** 1=Premier League (E0), 10=Bundesliga (D1), 14=La Liga (SP1), 21=Süper Lig (T1)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seasons",
+      "description": "Sezon bilgileri endpoint'leri.\n\n**Toplam:** 32 sezon (1993-94'ten 2024-25'e kadar)\n**Sıralama:** Yeniden eskiye",
+      "item": [
+        {
+          "name": "Tüm sezonları listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/seasons/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "seasons", ""]
+            },
+            "description": "Tüm sezonları yeniden eskiye sıralı döner. Pagination yoktur (az kayıt).\n\nHer sezon için:\n- `name`: Görünen ad (örn: \"2024-25\")\n- `code`: football-data.co.uk kodu (örn: \"2425\")\n- `start_year` / `end_year`: Başlangıç ve bitiş yılları"
+          }
+        },
+        {
+          "name": "Sezon detayı",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/seasons/32/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "seasons", "32", ""]
+            },
+            "description": "Tek bir sezonun detayını döner.\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Sezon ID'si\n\n**Örnek ID'ler:** 32=2024-25, 31=2023-24, 1=1993-94"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "description": "Takım bilgileri endpoint'leri. Takımlar CSV'lerdeki canonical isimlerdir.\n\n**Toplam:** 808 takım\n**Pagination:** Evet (varsayılan 50, max 200)",
+      "item": [
+        {
+          "name": "Takımları listele (paginated)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "teams", ""]
+            },
+            "description": "Tüm takımları sayfalanmış olarak döner.\n\n**Pagination:**\n- Varsayılan: 50 kayıt/sayfa\n- `page` ve `page_size` ile kontrol edilir\n\n**Response meta:**\n```json\n\"meta\": { \"page\": 1, \"page_size\": 50, \"total_count\": 808, \"total_pages\": 17 }\n```"
+          }
+        },
+        {
+          "name": "Takımları isme göre ara",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/?search=manchester",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "teams", ""],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "manchester",
+                  "description": "(string, opsiyonel) Takım adı veya alias'ında arama yapar (case-insensitive). Örnek: \"galatasaray\", \"barcelona\", \"man united\""
+                }
+              ]
+            },
+            "description": "Takım adı veya alias'larında arama yapar. Arama hem canonical isimde hem de CSV varyasyonlarında (alias) yapılır.\n\n**Query parametreleri:**\n- `search` (string, opsiyonel): Aranacak metin (case-insensitive, partial match)"
+          }
+        },
+        {
+          "name": "Takımları ülkeye göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/?country_id=10&page_size=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "teams", ""],
+              "query": [
+                {
+                  "key": "country_id",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Ülke ID'sine göre filtrele. Örnek: 10=Turkey"
+                },
+                {
+                  "key": "page_size",
+                  "value": "100",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı. Varsayılan: 50, Maksimum: 200"
+                }
+              ]
+            },
+            "description": "Belirli bir ülkenin takımlarını döner.\n\n**Query parametreleri:**\n- `country_id` (integer, opsiyonel): Ülke ID'si\n- `page_size` (integer, opsiyonel): Sayfa boyutu (max 200)"
+          }
+        },
+        {
+          "name": "Takımları sayfa ile listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/?page=2&page_size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "teams", ""],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2",
+                  "description": "(integer, opsiyonel) Sayfa numarası. Varsayılan: 1"
+                },
+                {
+                  "key": "page_size",
+                  "value": "20",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı. Varsayılan: 50, Maksimum: 200"
+                }
+              ]
+            },
+            "description": "Takımları sayfalanmış olarak listeler.\n\n**Query parametreleri:**\n- `page` (integer, opsiyonel): Sayfa numarası\n- `page_size` (integer, opsiyonel): Sayfa boyutu"
+          }
+        },
+        {
+          "name": "Takım detayı (alias'larla)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "teams", "1", ""]
+            },
+            "description": "Tek bir takımın detayını döner. Ülke bilgisi ve CSV'deki tüm isim varyasyonları (aliases) dahil edilir.\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Takım ID'si\n\n**Response örneği:**\n```json\n{\n  \"id\": 1,\n  \"name\": \"Galatasaray\",\n  \"country\": { \"id\": 10, \"name\": \"Turkey\", \"code\": \"TR\" },\n  \"aliases\": [{ \"id\": 1, \"alias\": \"Galatasaray\" }]\n}\n```"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookmakers",
+      "description": "Bahis şirketi bilgileri endpoint'leri.\n\n**Toplam:** 21 bahis şirketi\n**Aktif olanlar:** Bet365, bwin, Pinnacle, William Hill, Interwetten, 1XBet, Betfair vb.",
+      "item": [
+        {
+          "name": "Tüm bahis şirketlerini listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmakers/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "bookmakers", ""]
+            },
+            "description": "Tüm bahis şirketlerini döner. Pagination yoktur (az kayıt).\n\nHer bahis şirketi için:\n- `code`: football-data.co.uk kodu (B365, BW, PS vb.)\n- `is_active`: Güncel sezonlarda hâlâ veri sağlıyor mu"
+          }
+        },
+        {
+          "name": "Aktif bahis şirketlerini listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmakers/?is_active=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "bookmakers", ""],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "description": "(boolean, opsiyonel) Aktiflik durumu. true=güncel sezonlarda veri sağlayanlar"
+                }
+              ]
+            },
+            "description": "Sadece aktif bahis şirketlerini döner.\n\n**Query parametreleri:**\n- `is_active` (boolean, opsiyonel): true veya false"
+          }
+        },
+        {
+          "name": "Bahis şirketi detayı",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmakers/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "bookmakers", "1", ""]
+            },
+            "description": "Tek bir bahis şirketinin detayını döner.\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Bahis şirketi ID'si\n\n**Örnek ID'ler:** 1=Bet365, 2=bwin, 8=Pinnacle, 14=William Hill"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "description": "Maç verileri endpoint'leri. Ana resource — istatistikler, bahis oranları ve market aggregate'leri maç detayında nested olarak döner.\n\n**Toplam:** 235,490 maç (1993'ten 2025'e)\n**Pagination:** Evet (varsayılan 50, max 200)\n**Sıralama:** Yeni tarihten eskiye",
+      "item": [
+        {
+          "name": "Maçları listele (paginated)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?page_size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı. Varsayılan: 50, Maksimum: 200"
+                }
+              ]
+            },
+            "description": "Tüm maçları sayfalanmış olarak döner (yeniden eskiye). Liste view'ı hafif veri döner — istatistik ve oranlar dahil değildir.\n\n**Response alanları:**\n- Tarih, saat, lig, sezon, takımlar\n- Full-time ve half-time skorları ve sonuçları\n- `score` helper alanı (örn: \"2-1\")"
+          }
+        },
+        {
+          "name": "Maçları lige göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?league_id=1&page_size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "league_id",
+                  "value": "1",
+                  "description": "(integer, opsiyonel) Lig ID'si. Örnek: 1=Premier League, 10=Bundesliga, 14=La Liga, 21=Süper Lig"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı"
+                }
+              ]
+            },
+            "description": "Belirli bir ligin maçlarını döner.\n\n**Query parametreleri:**\n- `league_id` (integer, opsiyonel): Lig ID'si"
+          }
+        },
+        {
+          "name": "Maçları lig + sezona göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?league_id=1&season_id=32&page_size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "league_id",
+                  "value": "1",
+                  "description": "(integer, opsiyonel) Lig ID'si. 1=Premier League"
+                },
+                {
+                  "key": "season_id",
+                  "value": "32",
+                  "description": "(integer, opsiyonel) Sezon ID'si. 32=2024-25, 31=2023-24"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı"
+                }
+              ]
+            },
+            "description": "Belirli bir lig ve sezondaki maçları döner.\n\n**Query parametreleri:**\n- `league_id` (integer, opsiyonel): Lig ID'si\n- `season_id` (integer, opsiyonel): Sezon ID'si\n\n**Örnek:** Premier League 2024-25 → league_id=1, season_id=32 → 380 maç"
+          }
+        },
+        {
+          "name": "Maçları takıma göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?team_id=1&page_size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "team_id",
+                  "value": "1",
+                  "description": "(integer, opsiyonel) Takım ID'si. Ev sahibi VEYA deplasman olarak oynanan maçları döner"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı"
+                }
+              ]
+            },
+            "description": "Belirli bir takımın maçlarını döner (ev sahibi veya deplasman fark etmez).\n\n**Query parametreleri:**\n- `team_id` (integer, opsiyonel): Takım ID'si"
+          }
+        },
+        {
+          "name": "Maçları tarih aralığına göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?date_from=2025-01-01&date_to=2025-01-31&page_size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "2025-01-01",
+                  "description": "(string YYYY-MM-DD, opsiyonel) Başlangıç tarihi (dahil)"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2025-01-31",
+                  "description": "(string YYYY-MM-DD, opsiyonel) Bitiş tarihi (dahil)"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "(integer, opsiyonel) Sayfa başına kayıt sayısı"
+                }
+              ]
+            },
+            "description": "Belirli bir tarih aralığındaki maçları döner.\n\n**Query parametreleri:**\n- `date_from` (string, opsiyonel): Başlangıç tarihi (YYYY-MM-DD)\n- `date_to` (string, opsiyonel): Bitiş tarihi (YYYY-MM-DD)"
+          }
+        },
+        {
+          "name": "Maçları kombine filtrele (lig + sezon + tarih)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/?league_id=21&season_id=32&date_from=2025-01-01&date_to=2025-03-31&page_size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", ""],
+              "query": [
+                {
+                  "key": "league_id",
+                  "value": "21",
+                  "description": "21=Süper Lig"
+                },
+                {
+                  "key": "season_id",
+                  "value": "32",
+                  "description": "32=2024-25 sezonu"
+                },
+                {
+                  "key": "date_from",
+                  "value": "2025-01-01",
+                  "description": "Ocak 2025'ten itibaren"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2025-03-31",
+                  "description": "Mart 2025 sonuna kadar"
+                },
+                {
+                  "key": "page_size",
+                  "value": "20",
+                  "description": "Sayfa başına 20 kayıt"
+                }
+              ]
+            },
+            "description": "Tüm filtreleri birlikte kullanarak maçları daraltır.\n\n**Örnek:** Süper Lig 2024-25, Ocak-Mart 2025 arası maçlar.\n\nTüm query parametreleri opsiyoneldir ve birlikte kullanılabilir."
+          }
+        },
+        {
+          "name": "Maç detayı (istatistik + oranlar + aggregates)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/matches/9107/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "matches", "9107", ""]
+            },
+            "description": "Tek bir maçın tam detayını döner. Liste endpoint'inden çok daha fazla veri içerir:\n\n**Nested veriler:**\n- `league`: Lig bilgisi (ülke dahil)\n- `season`: Sezon bilgisi\n- `home_team` / `away_team`: Takım bilgileri\n- `statistics`: Maç istatistikleri (şutlar, kornerler, fauller, kartlar)\n- `odds`: Tüm bahis şirketlerinin oranları (1X2, OU2.5, AH — açılış ve kapanış)\n- `market_aggregates`: Market bazında max/avg oranlar ve bahisçi sayısı\n\n**Path parametreleri:**\n- `id` (integer, zorunlu): Maç ID'si\n\n**Not:** Bu endpoint çok veri döner (özellikle odds dizisi). Maç listesinden bir ID seçip burada detayına bakabilirsiniz.\n\n**statistics alanları:**\n- `home_shots` / `away_shots`: Toplam şut\n- `home_shots_on_target` / `away_shots_on_target`: İsabetli şut\n- `home_corners` / `away_corners`: Korner\n- `home_fouls` / `away_fouls`: Faul\n- `home_yellow_cards` / `away_yellow_cards`: Sarı kart\n- `home_red_cards` / `away_red_cards`: Kırmızı kart\n\n**odds alanları:**\n- `bookmaker_name` / `bookmaker_code`: Bahis şirketi\n- `market_type`: \"1X2\" (Maç Sonucu), \"OU25\" (Üst/Alt 2.5), \"AH\" (Asya Handikap)\n- `is_closing`: false=açılış oranı, true=kapanış oranı\n- `outcome_1` / `outcome_x` / `outcome_2`: Oranlar\n- `handicap_value`: Sadece AH marketi için\n\n**market_aggregates alanları:**\n- `market_type`, `is_closing`: Hangi market ve timing\n- `max_outcome_1/x/2`: Tüm bahisçiler arasındaki en yüksek oran\n- `avg_outcome_1/x/2`: Ortalama oran\n- `num_bookmakers`: Kaç bahisçiden hesaplandı"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documentation",
+      "description": "API dokümantasyonu endpoint'leri. Tarayıcıda açılmalıdır.",
+      "item": [
+        {
+          "name": "OpenAPI Schema (JSON)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/schema/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schema", ""]
+            },
+            "description": "OpenAPI 3.0 schema'sını JSON formatında döner. Postman'e import edilebilir veya programatik olarak kullanılabilir."
+          }
+        },
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/docs/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "docs", ""]
+            },
+            "description": "Swagger UI dokümantasyon sayfası. Tarayıcıda açın: http://127.0.0.1:8000/api/docs/"
+          }
+        },
+        {
+          "name": "ReDoc",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/redoc/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "redoc", ""]
+            },
+            "description": "ReDoc dokümantasyon sayfası. Tarayıcıda açın: http://127.0.0.1:8000/api/redoc/"
+          }
+        }
+      ]
+    }
+  ]
+}

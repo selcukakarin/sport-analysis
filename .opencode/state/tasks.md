@@ -15,22 +15,13 @@
 
 ## Devam Eden Görevler
 
-### TASK-005: İlk git commit [TODO]
-- **Boyut**: S
-- **Öncelik**: P1
-- **Atanan**: Backend Dev
-- **Notlar**: Tüm mevcut dosyalar commit edilecek
+```
+Devam eden görev yok.
+```
 
 ---
 
 ## Bekleyen Görevler
-
-### TASK-006: DRF API kurulumu [TODO]
-- **Boyut**: L
-- **Öncelik**: P1
-- **Atanan**: Backend Dev
-- **Bağımlılık**: TASK-005
-- **Notlar**: Django REST Framework + JWT auth + CORS + serializers + viewsets
 
 ### TASK-007: Celery yapılandırması [TODO]
 - **Boyut**: M
@@ -81,6 +72,14 @@ Bloklanmış görev yok.
 - **Tamamlanma**: 2026-03-23
 - **Notlar**: 22 lig x 32 sezon = 704 kombinasyon. 235,490 maç, 2,077,809 odds, 599,728 aggregate, 126,658 stats. 0 hata. NoneType bug düzeltildi (CSV None değer handling).
 
+### TASK-005: İlk git commit [DONE]
+- **Tamamlanma**: 2026-03-23
+- **Notlar**: Tüm mevcut dosyalar commit edildi (d449abe)
+
+### TASK-006: DRF API kurulumu [DONE]
+- **Tamamlanma**: 2026-03-23
+- **Notlar**: DRF 3.17 + drf-spectacular + django-filter 24.3 + django-cors-headers kuruldu. Core utility'ler (pagination, exceptions, renderers), 6 ViewSet (Country, League, Season, Team, Bookmaker, Match), Selector pattern, List/Detail serializer ayrımı, Swagger/ReDoc docs. Tüm endpoint'ler test edildi.
+
 ---
 
 ## İptal Edilen Görevler
@@ -95,5 +94,5 @@ Bloklanmış görev yok.
 
 - **Son kullanılan TASK ID**: 9
 - **Toplam oluşturulan**: 9
-- **Tamamlanan**: 4
+- **Tamamlanan**: 6
 - **İptal edilen**: 0

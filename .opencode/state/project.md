@@ -8,7 +8,7 @@
 
 - **Proje adı**: Sport Analysis
 - **Açıklama**: Futbol maç verilerini toplayan, analiz eden full-stack spor analiz platformu
-- **Durum**: Faz 1 tamamlandı (veri toplama pipeline'ı aktif, 235K+ maç veritabanında)
+- **Durum**: Faz 1 tamamlandı, Faz 2 (DRF API) tamamlandı
 
 ---
 
@@ -19,7 +19,7 @@
 |-----------|----------|-------|
 | Python | 3.14.3 | Kuruldu |
 | Django | 5.1.15 | Kuruldu |
-| DRF | 3.15+ | Planlandı |
+| DRF | 3.17.0 | Kuruldu |
 | PostgreSQL | 16 (Docker) | Kuruldu |
 | Redis | 7+ | Planlandı |
 | Celery | 5.x | Planlandı |
@@ -54,12 +54,12 @@
 - [x] Management command (import_football_data) oluşturuldu
 - [x] Tüm veri importu tamamlandı (235K+ maç, 0 hata)
 - [x] Logging yapılandırıldı
-- [ ] DRF yapılandırıldı
+- [x] DRF yapılandırıldı
 - [ ] JWT Auth yapılandırıldı
-- [ ] CORS yapılandırıldı
+- [x] CORS yapılandırıldı
 - [ ] Celery yapılandırıldı
-- [ ] Custom exception handler oluşturuldu
-- [ ] Custom pagination oluşturuldu
+- [x] Custom exception handler oluşturuldu
+- [x] Custom pagination oluşturuldu
 - [ ] pytest yapılandırıldı
 - [ ] Ruff yapılandırıldı
 - [ ] pre-commit hooks eklendi
@@ -103,14 +103,14 @@ sport-analysis/
     ├── manage.py
     ├── .venv/
     ├── requirements/
-    │   └── base.txt
+    │   └── base.txt          # Django, DRF, drf-spectacular, django-filter, django-cors-headers
     ├── config/
     │   ├── settings/ (base.py, development.py)
-    │   ├── urls.py
+    │   ├── urls.py            # API v1 + schema + docs
     │   └── wsgi.py
     └── apps/
-        ├── core/        # TimeStampedModel, SoftDeleteModel
-        └── data_import/ # 10 model, services, management command
+        ├── core/              # TimeStampedModel, SoftDeleteModel, pagination, exceptions, renderers
+        └── data_import/       # 10 model, services, selectors, serializers, views, urls, management command
 ```
 
 ---
@@ -137,12 +137,13 @@ sport-analysis/
 | # | Açıklama | Öncelik | İlgili Alan |
 |---|----------|---------|-------------|
 | 1 | Team name resolution: aynı takım farklı CSV'lerde farklı isimle geçebilir (808 takım, bazıları duplicate olabilir) | P2 | Backend/Data |
-| 2 | Git: Henüz ilk commit yapılmadı | P1 | DevOps |
+| 2 | Git: İkinci commit (DRF API) yapılmadı | P1 | DevOps |
 
 ---
 
 ## Önemli Notlar
 
 - **Veri toplama Faz 1 tamamlandı**: football-data.co.uk'den 22 lig x 32 sezon (1993-2025) verisi başarıyla import edildi.
-- **Planlanan sonraki fazlar**: DRF API, Celery (haftalık senkronizasyon), Frontend, football-data.org zenginleştirme
-- **ADR'ler**: decisions.md'de 4 karar kayıtlı (ADR-001 ~ ADR-004)
+- **DRF API Faz 2 tamamlandı**: 6 ViewSet, 12 endpoint, Swagger/ReDoc docs, tutarlı response formatı.
+- **Planlanan sonraki fazlar**: Celery (haftalık senkronizasyon), Frontend, football-data.org zenginleştirme
+- **ADR'ler**: decisions.md'de 5 karar kayıtlı (ADR-001 ~ ADR-005)

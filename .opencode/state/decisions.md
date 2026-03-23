@@ -28,6 +28,27 @@ Her yeni karar aşağıdaki formatta en üste (### Kararlar başlığının heme
 
 ## Kararlar
 
+### ADR-005: REST API Tasarımı ve DRF Yapılandırması
+- **Tarih**: 2026-03-23
+- **Durum**: Kabul Edildi
+- **Karar veren**: Architect
+- **Bağlam**: Veritabanındaki 3M+ kayıtlık futbol verisini frontend ve potansiyel üçüncü parti tüketicilere sunmak için RESTful API gerekiyordu. API tasarım kararları (URL yapısı, response formatı, pagination, filtreleme, dokümantasyon) projenin geri kalanını etkileyen temel kararlardır.
+- **Karar**:
+  - **URL yapısı**: `/api/v1/{resource}/` (URL-based versioning)
+  - **Response formatı**: Tutarlı sarmalayıcı — başarı: `{"status":"success","data":...,"meta":...}`, hata: `{"status":"error","message":"...","code":"..."}`
+  - **Pagination**: PageNumberPagination (varsayılan 50, max 200). Cursor-based yerine offset-based tercih edildi.
+  - **Serializer stratejisi**: List (hafif) / Detail (tam) ayrımı. Sadece read-only.
+  - **ViewSet**: Vanilla `ViewSet` + Selector pattern — view'da ORM kodu yok.
+  - **Auth**: Şu an AllowAny (public read-only API). JWT auth ileride eklenecek.
+  - **Docs**: drf-spectacular ile OpenAPI 3.0, Swagger UI, ReDoc.
+  - **Custom renderer/exception handler**: Tutarlı response formatı.
+- **Alternatifler**:
+  1. ModelViewSet → Write endpoint'leri şu an gereksiz, service/selector pattern'i bozar
+  2. Cursor-based pagination → Frontend sayfa navigasyonu zorlaşır
+  3. GraphQL → Ekstra karmaşıklık, REST yeterli
+- **Sonuçlar**: Read-only API hızlıca kullanılabilir. Selector pattern ile N+1 query riski minimize edildi. Maç detay endpoint'i tek istekte tüm nested veriyi döner.
+- **İlgili dosyalar**: `config/settings/base.py`, `config/urls.py`, `apps/core/{pagination,exceptions,renderers}.py`, `apps/data_import/{selectors,serializers,views,urls}.py`
+
 ### ADR-004: Normalize Edilmiş Bahis Oranları Şeması
 - **Tarih**: 2026-03-23
 - **Durum**: Kabul Edildi
