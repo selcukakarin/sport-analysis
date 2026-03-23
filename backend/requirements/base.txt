@@ -1,0 +1,11 @@
+# Django
+Django>=5.1,<5.2
+
+# PostgreSQL adapter
+psycopg2-binary>=2.9,<3.0
+
+# Environment variables
+python-decouple>=3.8,<4.0
+
+# HTTP requests (CSV download)
+requests>=2.31,<3.0
